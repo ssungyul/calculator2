@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>mini calculator</title>
+
+<style>
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.calculator {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 12px;
+  width: 180px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.display {
+  color: #222;
+  font-size: 22px;
+  text-align: right;
+  margin-bottom: 10px;
+  min-height: 30px;
+
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+button {
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 색상 */
+.gray {
+  background: #f1f3f5;
+  color: #333;
+}
+
+.blue {
+  background: #4dabf7;
+  color: white;
+}
+
+.orange {
+  background: #ff922b;
+  color: white;
+}
+
+.zero {
+  grid-column: span 2;
+  border-radius: 20px;
+  text-align: left;
+  padding-left: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <div class="display" id="display">0</div>
+
+  <div class="buttons">
+    <button class="gray" onclick="clearDisplay()">C</button>
+    <button class="gray" onclick="toggleSign()">±</button>
+    <button class="gray" onclick="append('%')">%</button>
+    <button class="orange" onclick="append('/')">÷</button>
+
+    <button class="gray" onclick="append('7')">7</button>
+    <button class="gray" onclick="append('8')">8</button>
+    <button class="gray" onclick="append('9')">9</button>
+    <button class="orange" onclick="append('*')">×</button>
+
+    <button class="gray" onclick="append('4')">4</button>
+    <button class="gray" onclick="append('5')">5</button>
+    <button class="gray" onclick="append('6')">6</button>
+    <button class="orange" onclick="append('-')">−</button>
+
+    <button class="gray" onclick="append('1')">1</button>
+    <button class="gray" onclick="append('2')">2</button>
+    <button class="gray" onclick="append('3')">3</button>
+    <button class="orange" onclick="append('+')">+</button>
+
+    <button class="gray zero" onclick="append('0')">0</button>
+    <button class="gray" onclick="append('.')">.</button>
+    <button class="blue" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function append(value) {
+  if (display.innerText === "0") {
+    display.innerText = value;
+  } else {
+    display.innerText += value;
+  }
+}
+
+function clearDisplay() {
+  display.innerText = "0";
+}
+
+function toggleSign() {
+  display.innerText = String(Number(display.innerText) * -1);
+}
+
+function calculate() {
+  try {
+    display.innerText = eval(display.innerText.replace('%','/100'));
+  } catch {
+    display.innerText = "Error";
+  }
+}
+</script>
+
+</body>
+</html>
